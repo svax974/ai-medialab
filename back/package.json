@@ -31,6 +31,7 @@
     "prebuild": "node .libs/apptemplate/scripts/build-package.mjs back && node .libs/apptemplate/scripts/link-shared.mjs back",
     "prestart": "node .libs/apptemplate/scripts/link-shared.mjs back",
     "prestart:dev": "node .libs/apptemplate/scripts/link-shared.mjs back",
+    "postbuild": "node .libs/apptemplate/scripts/copy-vendored-cores.mjs",
     "engine:types": "npm run generate --workspace @ai-medialab/engine-types",
     "desktop:dev": "npm --prefix ../desktop install && DESKTOP_RESOURCES=\"$(cd .. && pwd)\" npm --prefix ../desktop run dev",
     "desktop:build": "../scripts/app.sh --no-run"
