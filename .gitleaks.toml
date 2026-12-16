@@ -89,6 +89,38 @@ entropy = 3.5
 keywords = ["ffg_at_", "ffg_rt_", "ffg_cs_"]
 
 [[rules]]
+id = "vx-companymanager-mcp-key"
+description = "CompanyManager mcp-access credential (key or OAuth token: invoices, contacts, drafts of a person or a company) — CompanyManager back/src/modules/mcp/access/mcpScopes.ts (CM_MCP_KEY_PREFIX); vx-private nest/mcp-access/helpers/secrets.ts"
+regex = '''(?:^|[^A-Za-z0-9_]|\\[nrt])(cm_[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["cm_"]
+
+[[rules]]
+id = "vx-companymanager-mcp-key-oauth"
+description = "CompanyManager: mcp-access OAuth access token (at_), refresh token (rt_) and client secret (cs_, also the secret of a companion or a confidential DCR client), after the app key prefix — vx-private nest/mcp-access/oauth/tokenFormats.ts (generateOAuthSecret)"
+regex = '''(?:^|[^A-Za-z0-9_]|\\[nrt])(cm_(?:at_|rt_|cs_)[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["cm_at_", "cm_rt_", "cm_cs_"]
+
+[[rules]]
+id = "vx-social-manager-mcp-key"
+description = "social-manager mcp-access credential (key or OAuth token) — social-manager back/src/modules/mcp/access/mcpScopes.ts (SM_MCP_KEY_PREFIX); vx-private nest/mcp-access/helpers/secrets.ts"
+regex = '''(?:^|[^A-Za-z0-9_]|\\[nrt])(sm_[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["sm_"]
+
+[[rules]]
+id = "vx-social-manager-mcp-key-oauth"
+description = "social-manager: mcp-access OAuth access token (at_), refresh token (rt_) and client secret (cs_, also the secret of a companion or a confidential DCR client), after the app key prefix — vx-private nest/mcp-access/oauth/tokenFormats.ts (generateOAuthSecret)"
+regex = '''(?:^|[^A-Za-z0-9_]|\\[nrt])(sm_(?:at_|rt_|cs_)[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["sm_at_", "sm_rt_", "sm_cs_"]
+
+[[rules]]
 id = "vx-papangworkspace-mcp-key"
 description = "PapangWorkspace mcp-access credential (prefix reserved, no MCP code yet) — ChainTradingDataAPI docs/plans/2026-11-09-mcp-access/01-lots.md (prefixes decided 2026-11-09); vx-private nest/mcp-access/helpers/secrets.ts"
 regex = '''(pwk_[A-Za-z0-9_-]{43})(?:[^A-Za-z0-9_-]|$)'''
@@ -192,7 +224,44 @@ secretGroup = 1
 entropy = 3.5
 keywords = ["smx_"]
 
+[[rules]]
+id = "vx-discord-bot-token"
+description = "Discord bot token (<base64url of the bot's user id>.<6 characters>.<27 or more>: the first part is the base64url of a decimal snowflake, so it starts with M, N or O and has 23 to 26 characters); a credential a host stores, not minted by VX — vx-conversation-core connectors/ts/core/src/redaction.ts (TOKEN_PATTERNS), vx-public nest/conversation (maskKnownSecrets, from the vendored core)"
+regex = '''\b([MNO][A-Za-z0-9_-]{22,25}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27,})'''
+secretGroup = 1
+entropy = 4.0
+
+[[rules]]
+id = "vx-meta-access-token"
+description = "Meta Graph API access token (Facebook, Instagram, WhatsApp Cloud API): EAA followed by at least 80 letters or digits (real Graph tokens are about 150 to 250 characters), not inside a base64 run: no letter, digit, + or / before it, none of those or = after it (base64 data such as an embedded audio file contains EAA… runs); a credential a host stores, not minted by VX — vx-conversation-core connectors/ts/core/src/redaction.ts (TOKEN_PATTERNS), vx-public nest/conversation (maskKnownSecrets, from the vendored core)"
+regex = '''(?:^|[^A-Za-z0-9+/])(EAA[A-Za-z0-9]{80,})(?:[^A-Za-z0-9+/=]|$)'''
+secretGroup = 1
+entropy = 4.5
+keywords = ["EAA"]
+
+[[rules]]
+id = "vx-slack-bot-token"
+description = "Slack bot token (xoxb-<team digits>-<bot digits>-<20 to 40 letters or digits>): the token of a Slack app an operator gives (AgentHub lot C9.2: ac_secret kind slack_bot_token, read by reference by the conversation module); a credential a host stores, not minted by VX. A fake value carries FAKE or EXAMPLE right after xoxb- (xoxb-FAKE-…). The app's signing secret (hex, no prefix) has no shape here. — vx-conversation-core connectors/ts/slack/src/slackApi.ts (isBotToken), connectors/ts/core/src/redaction.ts (TOKEN_PATTERNS); AgentHub back/src/modules/agenthub/channels/InboundChannelSettingsService.ts"
+regex = '''\b(xoxb-[0-9]{8,13}-[0-9]{8,13}-[A-Za-z0-9]{20,40})\b'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["xoxb-"]
+
+[[rules]]
+id = "vx-synapse-access-token"
+description = "Matrix access token as Synapse mints it (syt_<base64url of the account's localpart>_<20 letters>_<6 characters of checksum>): the token of the bot account an operator gives (AgentHub lot C9.4: ac_secret kind matrix_token, read by reference by the conversation module, sent only in the Authorization: Bearer header); a credential a host stores, not minted by VX. A fake value carries FAKE or EXAMPLE right after syt_ (syt_FAKE_…). Other homeservers (Dendrite, Conduit, the Matrix Authentication Service) mint opaque or differently prefixed tokens that have NO stable shape here: the connector's Authorization-header masking (Bearer + 20 characters) is what covers them in a log. — Synapse synapse/handlers/auth.py (generate_access_token: the syt_ form); AgentHub back/src/modules/agenthub/channels/InboundChannelSettingsService.ts"
+regex = '''\b(syt_[A-Za-z0-9_-]{4,}_[A-Za-z]{20}_[A-Za-z0-9]{6})\b'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["syt_"]
+
 [[allowlists]]
 description = "Deliberately fake VX secrets: FAKE or EXAMPLE right after the prefix (and the OAuth marker), by value, never by path"
 regexTarget = "secret"
-regexes = ['''^(?:ac_live_|whsec_|llmpt_|ctd_|tkp_|mst_|ffg_|pwk_|acs_|ahe_|ahf_|ahi_|ahr_|sup_|smx_|tk_)(?:at_|rt_|cs_)?(?:FAKE|EXAMPLE)''']
+regexes = ['''^(?:ac_live_|whsec_|llmpt_|ctd_|tkp_|mst_|ffg_|pwk_|acs_|ahe_|ahf_|ahi_|ahr_|sup_|smx_|tk_|cm_|sm_)(?:at_|rt_|cs_)?(?:FAKE|EXAMPLE)''']
+
+[[allowlists]]
+description = "Deliberately fake third-party tokens: FAKE or EXAMPLE right after the first characters (EAAFAKE…), by value, for the third-party shape rules only"
+targetRules = ["vx-discord-bot-token", "vx-meta-access-token", "vx-slack-bot-token", "vx-synapse-access-token"]
+regexTarget = "secret"
+regexes = ['''^(?:[MNO]|EAA|xoxb-|syt_)(?:FAKE|EXAMPLE)''']
