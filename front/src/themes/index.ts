@@ -14,6 +14,9 @@ import { themeRegistry } from '@/modules_shared/common/theme/themes'
 import { defaultTheme } from './default'
 import { chambreNoireTheme, CHAMBRE_NOIRE_ID } from './chambre-noire'
 
+// The app's logo (`AppLogo`: boot and route loaders): both themes share it.
+themeRegistry.setDefaultImages({ logoMain: '/images/logo-main.svg' })
+
 // `default` stays registered: ThemeRegistry.getDefault() and VisualThemeService fall back to it. It has no CSS of its
 // own, and theme.css is scoped to :root, so it looks the same as chambre-noire.
 themeRegistry.register(defaultTheme)
