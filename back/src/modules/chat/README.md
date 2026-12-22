@@ -177,7 +177,7 @@ A reply left `streaming` (abrupt stop) goes to `error` with `Réponse interrompu
 
 ## Tests
 
-One file at a time, from `back/`, under `scripts-local/guarded_run.sh 3` (no real engine: a fake local HTTP engine that broadcasts SSE frames):
+One file at a time, from `back/`, under `scripts-local/guarded_run.sh --max-rss-mb 3072 --` (no real engine: a fake local HTTP engine that broadcasts SSE frames):
 
 ```sh
 npx jest --runInBand src/modules/chat/controllers/ChatController.spec.ts     # routes: stream, headers, refusals, branches, siblings, unload, attachments, export, search, ✨, client closing

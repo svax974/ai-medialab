@@ -68,7 +68,7 @@ None.
 ## Tests
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx jest --runInBand src/modules/model-catalog/services/ModelCatalogService.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx jest --runInBand src/modules/model-catalog/services/ModelCatalogService.spec.ts
 ```
 
 Controller and service on the fake HTTP engine (`engine/testing/fakeEngine.ts`): refusal without administrator, catalogue relay,

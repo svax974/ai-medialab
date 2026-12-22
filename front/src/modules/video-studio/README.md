@@ -123,7 +123,7 @@ drag and drop on a slot and onto the window, capture of the last frame (canvas, 
 One file at a time, from `front/`, under the memory guard (`render.smoke.spec.ts`: 3 GB):
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/video-studio/lib/clips.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/video-studio/lib/clips.spec.ts
 ```
 
 `lib/{videoMath,slots,composerRules,sendRequest,clips,videoHelp,frameCapture,dropTarget,playback}.spec.ts`, `state/videoDraftStore.spec.ts`, `locales/locales.spec.ts`,

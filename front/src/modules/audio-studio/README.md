@@ -106,7 +106,7 @@ home (starting texts, `Dernières prises`), library (centred column, header), au
 One file at a time, from `front/`, under the memory guard (`render.smoke.spec.ts`: 3 GB):
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/audio-studio/lib/takes.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/audio-studio/lib/takes.spec.ts
 ```
 
 `lib/{audioText,voiceChoice,composerRules,sendRequest,takes,audioStatus,cloner,audioHelp}.spec.ts`, `state/audioDraftStore.spec.ts`, `locales/locales.spec.ts`,

@@ -47,10 +47,10 @@ Texts of `frontend/src/lib/help.ts` (removed in H6) (`keep_alive`, `previews`, `
 
 ## Tests
 
-One file at a time, from `front/`, under `scripts-local/guarded_run.sh 3`:
+One file at a time, from `front/`, under `scripts-local/guarded_run.sh --max-rss-mb 3072 --`:
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/settings/lib/settingsConfig.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/settings/lib/settingsConfig.spec.ts
 ```
 
 `lib/settingsConfig.spec.ts` (fr/en parity, defined keys, options), `services/settingsApi.spec.ts`. Component rendering

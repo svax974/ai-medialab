@@ -190,7 +190,7 @@ None (persistence lives in `studio-core`, `media-library`, `audio-studio` and `s
 
 ## Tests
 
-One file at a time, from `back/` (under `scripts-local/guarded_run.sh 3`):
+One file at a time, from `back/` (under `scripts-local/guarded_run.sh --max-rss-mb 3072 --`):
 
 ```sh
 npx jest --runInBand src/modules/engine/services/EngineClient.spec.ts      # same for the other files of the folder

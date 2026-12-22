@@ -51,9 +51,9 @@ No event of its own: `engine.download.progress` (models), `engine.engine.install
 ## Tests
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx jest --runInBand src/modules/updates/services/UpdatesService.spec.ts
-../scripts-local/guarded_run.sh 3 npx jest --runInBand src/modules/updates/services/UpdateAdvisoryService.spec.ts
-../scripts-local/guarded_run.sh 3 npx jest --runInBand src/modules/updates/UpdatesModule.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx jest --runInBand src/modules/updates/services/UpdatesService.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx jest --runInBand src/modules/updates/services/UpdateAdvisoryService.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx jest --runInBand src/modules/updates/UpdatesModule.spec.ts
 ```
 
 Controller and service on the fake engine HTTP server: refusal without administrator, report relayed, launch (encoded identifier), default `target`, `latest` and refused values (400, nothing reaches the engine), 409 and 404 refusals relayed, engine unreachable (502).

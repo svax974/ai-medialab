@@ -91,7 +91,7 @@ header offset when the side panel is hidden, scrolling and page loading behaviou
 One file at a time, from `front/`, under the memory guard:
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/media-library/lib/assetCache.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/media-library/lib/assetCache.spec.ts
 ```
 
 `lib/{assetCache,gallery,dropRules}.spec.ts`, `services/assetsApi.spec.ts`, `state/lightboxStore.spec.ts`, `locales/locales.spec.ts`, `components/render.smoke.spec.ts` (server-side rendering: full and empty image gallery, video library

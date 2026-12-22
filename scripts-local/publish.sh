@@ -21,7 +21,7 @@
 # via scripts/desktop/package-cross.mjs. A file over GitHub's 2 GiB asset limit is cut into parts
 # (<name>.part-aa, .part-ab…, rebuilt with `cat`). The release is created as a draft, filled, then published.
 #
-# Every heavy step runs under scripts-local/guarded_run.sh (memory guard, GUARD_GB, default 5).
+# Every heavy step runs under scripts-local/guarded_run.sh (memory guard; GUARD_GB: whole GB each step may use, default 5).
 # Needs: gh (logged in), node, cargo, uv; Windows from a Mac: mingw-w64 + zip; Linux: running Docker.
 set -euo pipefail
 
@@ -144,12 +144,12 @@ trap 'rm -f "${RUN_STAMP}"' EXIT
 
 # --- build ---------------------------------------------------------------------------------------------------------
 if [[ ${SKIP_BUILD} -eq 0 ]]; then
-  "${GUARD}" "${GUARD_GB}" bash -c "cd '${PROJECT_ROOT}' && source scripts/desktop/common.sh && desktop_check_project && build_web"
+  "${GUARD}" --max-rss-mb "$((GUARD_GB * 1024))" -- bash -c "cd '${PROJECT_ROOT}' && source scripts/desktop/common.sh && desktop_check_project && build_web"
   FAILED=()
   IFS=',' read -r -a LIST <<< "${TARGETS}"
   for t in "${LIST[@]}"; do
     info "=== ${t} ==="
-    if "${GUARD}" "${GUARD_GB}" "${BASH_SOURCE[0]}" __build_target "${t}" "${VERSION}"; then ok "${t} built"; else err "${t} failed"; FAILED+=("${t}"); fi
+    if "${GUARD}" --max-rss-mb "$((GUARD_GB * 1024))" -- "${BASH_SOURCE[0]}" __build_target "${t}" "${VERSION}"; then ok "${t} built"; else err "${t} failed"; FAILED+=("${t}"); fi
   done
   [[ ${#FAILED[@]} -eq 0 ]] || { err "Failed: ${FAILED[*]} (no release created)"; exit 1; }
 fi

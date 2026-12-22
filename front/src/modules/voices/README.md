@@ -79,7 +79,7 @@ Checked boxes = verified by the tested logic and server-side rendering (`audio-s
 One file at a time, from `front/`, under the memory guard:
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/voices/lib/voiceForm.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/voices/lib/voiceForm.spec.ts
 ```
 
 `lib/{voiceForm,voiceMeta,recording}.spec.ts`, `services/voicesApi.spec.ts`, `state/voiceStudioStore.spec.ts`, `locales/locales.spec.ts`; the server-side rendering of the page and of a card is in

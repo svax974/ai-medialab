@@ -55,7 +55,9 @@ automatically on first start; nothing is deleted: see `ARCHITECTURE.md`, section
 
 Critical rule: **one test file at a time**, never the full suite, never a real model (an overflow of unified memory has already
 restarted the Mac: on macOS an overflow does not slow the machine down, it crashes it, and `ulimit -v` does not protect). Every heavy command goes through the memory guard
-`scripts-local/guarded_run.sh <cap_GB> <command>` (recommended cap: 3 GB, 5 GB for a build). The guard preserves the command’s exit status, so a failed build stops packaging.
+`scripts-local/guarded_run.sh --max-rss-mb <MB> -- <command>` (recommended cap: 3072, 5120 for a build). Its header owns the
+rules: a machine-wide memory budget decides what may run side by side. AICompanion (`tools/`) and the web template (`scripts/`) carry the same
+file: change them together. The guard preserves the command’s exit status, so a failed build stops packaging.
 
 ```sh
 cd engine && .venv/bin/python -m pytest -q -x -p no:cacheprovider tests/test_core.py      # one file at a time (none loads a model)
@@ -502,7 +504,7 @@ scripts-local/publish.sh --dry-run            # the plan only; --no-upload (buil
 ```
 
 The script (project, not template: `scripts/` is the shared link) refuses a modified tree, an unpushed HEAD or an existing tag.
-Each target runs under `scripts-local/guarded_run.sh` (`GUARD_GB`, 5 by default). Publication-specific slimming:
+Each target runs under `scripts-local/guarded_run.sh` (`GUARD_GB`, whole GB, 5 by default). Publication-specific slimming:
 stable-diffusion.cpp's CUDA and ROCm variants are not embedded (`DESKTOP_SKIP_SDCPP_VARIANTS`, downloaded on first launch), and the
 back's production dependencies without code (`@base-org/account`, `typescript`; `stripe` stays: `DonationService` of the template requires it) are then removed from `node_modules`.
 GitHub refuses a file larger than 2 GiB: a larger package is split into `<name>.part-aa`, `.part-ab`… (`cat` to reassemble it,

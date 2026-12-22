@@ -107,7 +107,7 @@ the invitation of the update dialog (`LocalAiInvite`) and any other modal use it
 ## Tests
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/engines/lib/installState.spec.ts   # one file at a time
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/engines/lib/installState.spec.ts   # one file at a time
 ```
 
 `lib/installState.spec.ts`, `lib/setupLabels.spec.ts`, `lib/setupDialog.spec.ts`, `lib/componentsView.spec.ts`, `state/installStore.spec.ts`, `state/setupStore.spec.ts`.

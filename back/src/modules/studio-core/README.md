@@ -184,7 +184,7 @@ The chat (module `chat`) depends on `studio-core`, never the reverse. It plugs i
 
 ## Tests
 
-One file at a time, from `back/`, under `scripts-local/guarded_run.sh 3` (2 for the end-to-end test):
+One file at a time, from `back/`, under `scripts-local/guarded_run.sh --max-rss-mb 3072 --` (2048 for the end-to-end test):
 
 ```sh
 npx jest --runInBand src/modules/studio-core/services/GenerationQueueService.spec.ts   # queue, state machine, resume, reconciliation, queue event and GET /api/queue

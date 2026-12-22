@@ -75,7 +75,7 @@ dragged from a thumbnail (type `application/x-cn-asset`) become references. Over
 One file at a time, from `front/`, under memory guard (`render.smoke.spec.ts`: 3 GB):
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/image-studio/lib/size.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/image-studio/lib/size.spec.ts
 ```
 
 `lib/{size,params,composerRules,uploadReferences,sendRequest}.spec.ts`, `locales/locales.spec.ts`. `components/render.smoke.spec.ts` renders server-side (`renderToString`, Node environment, i18n simulated with the French texts)

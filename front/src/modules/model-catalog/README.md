@@ -131,7 +131,7 @@ Texts of `frontend/src/lib/help.ts` (removed in H6) repeated identically in Fren
 
 ## Tests
 
-One file at a time, from `front/`: `../scripts-local/guarded_run.sh 3 npx vitest run src/modules/model-catalog/lib/catalogFormat.spec.ts`
+One file at a time, from `front/`: `../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/model-catalog/lib/catalogFormat.spec.ts`
 (same for `downloads`, `hubSearch`, `whatsNew`, `activeModel`, `services/modelCatalogApi`, `state/stores`, `locales/locales`, `components/whatsNew.smoke`).
 Pure logic and simulated services; component rendering is limited to a server rendering (without DOM) of the row and of the "New" button:
 the window (portal) is not rendered in tests. `locales.spec.ts` checks the fr/en parity, the `{n}` markers and

@@ -167,7 +167,7 @@ from `common`: `core/events` (`eventStreamClient`), `core/http/HttpService`, `co
 One file at a time, from `front/`, under memory guard:
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/studio-shell/lib/periods.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/studio-shell/lib/periods.spec.ts
 ```
 
 `lib/{periods,shortcuts,routes,eventEffects}.spec.ts`, `services/studioHttp.spec.ts`, `state/studioStore.spec.ts`,

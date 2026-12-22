@@ -63,23 +63,27 @@ def test_versioned_production_workspace_is_scanned_once_and_copyleft_still_block
     assert len(errors) == 1 and 'strong copyleft' in errors[0]
 
 
-@pytest.mark.skipif(shutil.which('zsh') is None, reason='macOS guard requires zsh')
+@pytest.mark.skipif(shutil.which('bash') is None, reason='the guard requires bash')
 @pytest.mark.parametrize('exit_code', [0, 7])
 def test_memory_guard_preserves_child_exit_status(tmp_path, exit_code):
     # Deterministic memory readings; the guard never probes this test host or kills another process.
     commands = tmp_path / 'bin'
     commands.mkdir()
     for name, body in {
-        'vm_stat': "printf 'Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free: 1000000.\\n'",
-        'ps': "printf '1 0 0\\n'",
+        'uname': 'echo Darwin',
+        'memory_pressure': "echo 'System-wide memory free percentage: 80%'",
+        'vm_stat': "printf 'Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free: 1000000.\\nPages inactive: 0.\\nPages speculative: 0.\\nPages purgeable: 0.\\n'",
+        'sysctl': 'case "$*" in *pressure_level*) echo 1 ;; *) echo "total = 0.00M used = 0.00M free = 0.00M" ;; esac',
+        'ps': "echo '1 0 0 launchd'",
     }.items():
         command = commands / name
         command.write_text('#!/bin/sh\n' + body + '\n')
         command.chmod(0o755)
-    result = subprocess.run([shutil.which('zsh'), str(ROOT / 'scripts-local/guarded_run.sh'), '3', sys.executable, '-c', f'raise SystemExit({exit_code})'],
-                            env={**os.environ, 'PATH': str(commands) + os.pathsep + os.defpath}, capture_output=True, text=True, timeout=10)
+    result = subprocess.run([shutil.which('bash'), str(ROOT / 'scripts-local/guarded_run.sh'), '--interval', '0.1', '--', sys.executable, '-c', f'raise SystemExit({exit_code})'],
+                            env={**os.environ, 'PATH': str(commands) + os.pathsep + os.defpath, 'GUARD_REGISTRY': str(tmp_path / 'registry')},
+                            capture_output=True, text=True, timeout=30)
     assert result.returncode == exit_code, result.stdout + result.stderr
-    assert f'exit={exit_code}' in result.stdout
+    assert f'done rc={exit_code}' in result.stderr
 
 
 def test_desktop_stages_app_dictionaries_and_refreshes_stale_modules(tmp_path):

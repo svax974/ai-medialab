@@ -61,7 +61,7 @@ None.
 ## Tests
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx jest --runInBand src/modules/engines/services/EnginesService.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx jest --runInBand src/modules/engines/services/EnginesService.spec.ts
 ```
 
 Controller and service on the fake HTTP engine: refusal without administrator, pack installation (URL encoded, 404 relayed), order of

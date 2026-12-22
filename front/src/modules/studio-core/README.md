@@ -148,7 +148,7 @@ model's remark (`Ce modèle : …` (this model: …), written by the engine, hen
 One file at a time, from `front/`, under the memory guard:
 
 ```sh
-../scripts-local/guarded_run.sh 3 npx vitest run src/modules/studio-core/lib/messageState.spec.ts
+../scripts-local/guarded_run.sh --max-rss-mb 3072 -- npx vitest run src/modules/studio-core/lib/messageState.spec.ts
 ```
 
 `lib/{messageState,studioEvents,engineState,viewerDetails,paramHelp,draftActions,scroll,format,assetDrag}.spec.ts`, `services/services.spec.ts`, `state/stores.spec.ts` (live, queue, draft),

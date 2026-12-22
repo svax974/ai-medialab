@@ -67,7 +67,7 @@ The values remain readable and editable through the `common` administration rout
 
 ## Tests
 
-One file at a time, from `back/`, under `scripts-local/guarded_run.sh 3`:
+One file at a time, from `back/`, under `scripts-local/guarded_run.sh --max-rss-mb 3072 --`:
 
 ```sh
 npx jest --runInBand src/modules/settings/services/settingsPatch.spec.ts
